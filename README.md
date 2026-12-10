@@ -63,6 +63,7 @@ int main(void) {
 }
 ```
 Java (API Response Status Parser)
+
 Prompt used:Write a small Java helper method that checks an HTTP status code and returns a clear message for API calls in a backend service.
 ```
 Javapublic class ApiStatusHelper {
@@ -85,7 +86,13 @@ Javapublic class ApiStatusHelper {
     }
 }
 ```
-2. Bug Identification and OptimizationDuring testing, AI-generated drafts sometimes had small issues that needed fixing:Bug Found (C Array Size / Empty Input): Early drafts did not check count <= 0 or NULL pointers, which can cause division by zero or invalid memory access. Adding a guard check made the function safe.Bug Found (API Error Handling): Basic API snippets often assumed every response is 200 OK and crashed or misread JSON when a request timed out or returned a 4xx/5xx error. Adding status checks and timeout handling made it much more reliable.Optimization: Instead of looping multiple times over lists or rebuilding strings inside loops, we kept single-pass checks and clean helper functions so the code stays readable and fast.3. Time and Space Complexityfind_dry_days (Python): Time complexity is O(n) because it scans each reading once; space complexity is O(k) where k is the number of dry days returned.compute_average (C): Time complexity is O(n) over count elements; space complexity is O(1) since only a running sum variable is stored.describeStatus (Java): Time complexity is O(1) and space complexity is O(1) because it checks fixed numeric ranges without extra data structures.4. Unit TestsPython Unit Test (unittest)Pythonimport unittest
+2. Bug Identification and OptimizationDuring testing, AI-generated drafts sometimes had small issues that needed fixing:
+   Bug Found (C Array Size / Empty Input): Early drafts did not check count <= 0 or NULL pointers, which can cause division by zero or invalid memory access.
+   Adding a guard check made the function safe.Bug Found (API Error Handling):
+   Basic API snippets often assumed every response is 200 OK and crashed or misread JSON when a request timed out or returned a 4xx/5xx error.
+   Adding status checks and timeout handling made it much more reliable.Optimization: Instead of looping multiple times over lists or rebuilding strings inside loops, we kept single-pass checks and clean helper functions so the code stays readable and fast.
+3. Time and Space Complexityfind_dry_days (Python): Time complexity is O(n) because it scans each reading once; space complexity is O(k) where k is the number of dry days returned.compute_average (C): Time complexity is O(n) over count elements; space complexity is O(1) since only a running sum variable is stored.describeStatus (Java): Time complexity is O(1) and space complexity is O(1) because it checks fixed numeric ranges without extra data structures.
+4. Unit TestsPython Unit Test (unittest)Pythonimport unittest
 
 ```
 def find_dry_days(readings, min_moisture=30.0):
